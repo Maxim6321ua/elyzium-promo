@@ -1,53 +1,47 @@
 # Promo Codes — Elyzium
 
+**English** · [Українська](README.uk.md)
+
 Promo codes with item rewards, limits and a referral system.
 
-> 🇺🇦 Промокоди з предметами, лімітами та реферальною системою
-
-Part of the **Elyzium Network** plugin set by Timoxa Craft Studio (Minecraft Bedrock, [Endstone](https://github.com/EndstoneMC/endstone)).
-
 ## Features
-- see description above
+- Promo codes with item rewards, limits and a referral system.
 
-## Install
-1. Download `endstone_promo-1.0.0-py3-none-any.whl` from the latest **Release** of this repo.
-2. Put the `.whl` file into the `plugins/` folder of your Endstone server.
-3. Restart the server. The config appears in `plugins/promo/config.toml` (the plugin data folder) on first start.
+## Installation
+1. Open **Releases** on the right and download **`endstone_promo-1.0.0-py3-none-any.whl`** from the latest release.
+2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
+3. Restart the server. In the console you should see `Enabling promo`.
 
-Requirements: Endstone 0.11+, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+**Requirements:** Endstone 0.11 or newer, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
 
-### Works with
-- elyzium-ranks (optional, extra features)
+### Other Elyzium plugins
+- **elyzium-ranks** — optional, enables extra features
 
 ## Commands
-- `/promo`
-- `/promo <code: str>`
-- `/promoadmin`
-- `/promoadmin create <code: str> [days: int] [max_hours: float] [need_rank: str] [deny_rank: str]`
-- `/promoadmin additem <code: str>`
-- `/promoadmin clearitems <code: str>`
-- `/promoadmin refitem <who: str>`
-- `/promoadmin delete <code: str>`
-- `/promoadmin info <code: str>`
-- `/promoadmin list`
-- `/promoadmin log [target: str]`
+| Command | What it does | Usage |
+|---|---|---|
+| `/promo` | Enter a promo code or see your referral code | `/promo`<br>`/promo <code: str>` |
+| `/promoadmin` | Manage promo codes | `/promoadmin`<br>`/promoadmin create <code: str> [days: int] [max_hours: float] [need_rank: str] [deny_rank: str]`<br>`/promoadmin additem <code: str>`<br>`/promoadmin clearitems <code: str>`<br>`/promoadmin refitem <who: str>`<br>`/promoadmin delete <code: str>`<br>`/promoadmin info <code: str>`<br>`/promoadmin list`<br>`/promoadmin log [target: str]` |
 
 ## Permissions
-| Permission | Description | Default |
+| Permission | Gives | Default |
 |---|---|---|
-| `promo.use` | Використання промокодів | True |
-| `promo.admin` | Керування промокодами | False |
+| `promo.use` | Use promo codes | everyone |
+| `promo.admin` | Manage promo codes | nobody (grant it) |
+
+Grant permissions with any permission plugin (on Elyzium: [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Configuration
+The default config is `src/endstone_promo/config.toml`; on first start it is copied to `plugins/promo/config.toml` in the server folder (edit it there, then restart). Comments in the file are in Ukrainian. Top-level sections/options: `database`, `referral`, `bruteforce`.
 
 ## Languages
-Texts are lang keys `ely.*`: Ukrainian for players whose game is in Ukrainian, English for everyone else. Server-side texts come from the bundled `lang.json`; forms and chat texts sent as translatable keys need the **Elyzium Texts** resource pack (repo `elyzium-i18n`, or the `elyzium-leaderboards-pack` RP).
+Every text is a lang key `ely.*`: players whose game is in Ukrainian see Ukrainian, everyone else sees English. Server-side texts use the `lang.json` bundled in the wheel. Forms and translatable chat messages are translated by the client, so install the **Elyzium Texts** resource pack from [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (without it players see raw keys like `ely.arena.title`).
 
-
-## Build from source
+## Building from source
 ```bash
 pip install build
-python -m build --wheel
+python -m build --wheel   # the wheel appears in dist/
 ```
-The wheel is written to `dist/`.
 
 ---
-Private repository of Timoxa Craft Studio. Version 1.0.0.
+Private repository of Timoxa Craft Studio (TCS). Part of the Elyzium Network plugin set.
